@@ -1,5 +1,10 @@
 ## Branches
 
+- A new `develop` branch for active development between releases. Pull requests and maintainer-driven additions happen on this branch.
+- A new `release` branch is cut from `develop` for each release candidate. This is for code review, bugfixes, shoring up unit test coverage, etc. As a final step before release, this branch gets the version number bump.
+- Once a release is complete, it is merged to `master` and the merge commit is tagged with the release version (e.g., `v3.0.1`). This tag is then merged to `develop` to backport any fixes created during the release process. The `release` branch is then safely deleted.
+- As soon as `master` has been updated, the new module version should be published to npm.
+
 Let's say a bunch of awesome new changes are in the works for `igdb-api-node`...
 
 ```bash
